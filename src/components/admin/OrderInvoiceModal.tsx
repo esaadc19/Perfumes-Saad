@@ -511,7 +511,11 @@ export default function OrderInvoiceModal({
             <div className="ticket-wrapper">
               <section className="ticket" ref={ticketRef} id="ticket-export-area">
                 <div className="ticket-header">
-                  <div className="ticket-logo-mark">PERFUMES SAAD</div>
+                  <img
+                    src="/logo-saad-black.png"
+                    alt="Perfumes SAAD"
+                    className="ticket-logo-img"
+                  />
                   <h2>¡Gracias por tu compra!</h2>
                   <p>Esperamos verte pronto.</p>
                 </div>

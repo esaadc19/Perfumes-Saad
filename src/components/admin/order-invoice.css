@@ -330,6 +330,15 @@
   text-align: center;
 }
 
+.ticket-logo-img {
+  width: 92px;
+  height: auto;
+  max-height: 115px;
+  object-fit: contain;
+  margin: 0 auto 12px;
+  display: block;
+}
+
 .ticket-logo-mark {
   letter-spacing: 0.32em;
   font-size: 15px;
