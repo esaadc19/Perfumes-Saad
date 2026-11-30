@@ -1,4 +1,5 @@
 import { supabase } from "../lib/supabase";
+import type { CreditPayment } from "./credits";
 
 export interface AdminDashboardMetrics {
   /** Total de pedidos registrados. */
@@ -364,6 +365,44 @@ export async function getAdminOrders(): Promise<AdminOrder[]> {
       order_items: order.order_items ?? [],
     };
   }) as AdminOrder[];
+}
+
+export async function getOrderById(orderId: string): Promise<AdminOrder | null> {
+  const client = requireSupabase();
+  const { data, error } = await client
+    .from("orders")
+    .select("id, customer_id, status, payment_status, total, delivery_cost, paid_at, created_at, sales_advisor_id, sales_advisors(full_name), customers(full_name, phone, email), order_items(variant_id, product_name_snapshot, size_ml, quantity, unit_price, subtotal, unit_cost_snapshot), credit_due_date, credit_amount, credit_limit_snapshot, payment_method, reconciled, reconciled_at, transaction_reference, cost_funded_by")
+    .eq("id", orderId)
+    .maybeSingle();
+
+  if (error || !data) {
+    if (error) console.error("Error cargando pedido por ID:", error);
+    return null;
+  }
+
+  const rawAdvisor = (data as { sales_advisors?: unknown; sales_advisor?: unknown }).sales_advisors ?? (data as { sales_advisors?: unknown; sales_advisor?: unknown }).sales_advisor;
+  const advisor = rawAdvisor as { full_name: string } | { full_name: string }[] | null;
+  return {
+    ...data,
+    sales_advisor_name: (Array.isArray(advisor) ? advisor[0]?.full_name : advisor?.full_name) ?? null,
+    customers: Array.isArray(data.customers) ? data.customers[0] ?? null : data.customers,
+    order_items: data.order_items ?? [],
+  } as AdminOrder;
+}
+
+export async function getOrderCreditPayments(orderId: string): Promise<CreditPayment[]> {
+  const client = requireSupabase();
+  const { data, error } = await client
+    .from("customer_credit_payments")
+    .select("id, amount, paid_at, method, note")
+    .eq("order_id", orderId)
+    .order("paid_at", { ascending: true });
+
+  if (error) {
+    console.error("Error cargando abonos del pedido:", error);
+    return [];
+  }
+  return (data ?? []) as CreditPayment[];
 }
 
 export async function getSalesAdvisors(): Promise<SalesAdvisor[]> {

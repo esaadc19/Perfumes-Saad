@@ -1,0 +1,689 @@
+/* ==============================================================
+   ESTILOS DE FACTURA / RECIBO DE LUJO · PERFUMES SAAD
+   Basado en el diseño térmico vintage de alta gama
+   ============================================================== */
+
+:root {
+  --inv-bg: #eceef1;
+  --inv-grid: rgba(0, 0, 0, 0.045);
+  --inv-card: #ffffff;
+  --inv-paper: #f8f5ef;
+  --inv-ink: #16161a;
+  --inv-muted: #6c6f7a;
+  --inv-line: #d4d5db;
+  --inv-box: rgba(0, 0, 0, 0.055);
+  --inv-red: #c8102e;
+  --inv-blue: #1f4e9e;
+  --inv-emerald: #10b981;
+  --inv-tex: 0.07;
+}
+
+/* Modal Overlay */
+.order-invoice-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 17, 23, 0.75);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  z-index: 10005;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 16px;
+  overflow-y: auto;
+}
+
+.order-invoice-modal {
+  background: var(--inv-bg);
+  background-image:
+    linear-gradient(var(--inv-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--inv-grid) 1px, transparent 1px);
+  background-size: 44px 44px;
+  border-radius: 24px;
+  width: 100%;
+  max-width: 960px;
+  max-height: 92vh;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Barra superior de controles */
+.order-invoice-bar {
+  padding: 16px 24px;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--inv-line);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.order-invoice-seg {
+  display: flex;
+  border: 1px solid var(--inv-line);
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--inv-card);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+}
+
+.order-invoice-seg button {
+  border: 0;
+  background: none;
+  color: var(--inv-ink);
+  padding: 8px 18px;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.order-invoice-seg button.is-active {
+  background: var(--inv-ink);
+  color: #ffffff;
+}
+
+.order-invoice-bar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.order-invoice-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border: 1px solid var(--inv-line);
+  background: var(--inv-card);
+  color: var(--inv-ink);
+  padding: 8px 14px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  text-decoration: none;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+}
+
+.order-invoice-btn:hover {
+  border-color: var(--inv-blue);
+  color: var(--inv-blue);
+  background: #ffffff;
+}
+
+.order-invoice-btn--primary {
+  background: var(--inv-ink);
+  color: #ffffff;
+  border-color: var(--inv-ink);
+}
+
+.order-invoice-btn--primary:hover {
+  background: #2b2c34;
+  color: #ffffff;
+  border-color: #2b2c34;
+}
+
+.order-invoice-close-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--inv-line);
+  background: var(--inv-card);
+  color: var(--inv-muted);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.order-invoice-close-btn:hover {
+  color: var(--inv-red);
+  border-color: var(--inv-red);
+  background: #ffffff;
+}
+
+/* Contenido Principal con Scroll */
+.order-invoice-body {
+  padding: 24px;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.order-invoice-wrap {
+  display: grid;
+  grid-template-columns: 1fr 390px;
+  gap: 26px;
+  align-items: start;
+}
+
+/* ==============================================================
+   COLUMNA IZQUIERDA: TARJETA RESUMEN & ACCIONES
+   ============================================================== */
+.order-invoice-card {
+  background: var(--inv-card);
+  border: 1px solid var(--inv-line);
+  border-radius: 22px;
+  padding: 26px;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.06);
+  position: relative;
+  overflow: hidden;
+}
+
+.order-invoice-card:before {
+  content: "";
+  position: absolute;
+  right: -30px;
+  top: -30px;
+  width: 210px;
+  height: 150px;
+  opacity: 0.7;
+  background-image:
+    linear-gradient(var(--inv-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--inv-grid) 1px, transparent 1px);
+  background-size: 22px 22px;
+  -webkit-mask-image: radial-gradient(circle at 70% 40%, #000, transparent 70%);
+  mask-image: radial-gradient(circle at 70% 40%, #000, transparent 70%);
+}
+
+.order-invoice-card .lbl {
+  color: var(--inv-muted);
+  font-size: 14.5px;
+  font-weight: 500;
+  position: relative;
+}
+
+.order-invoice-card .big {
+  font-size: 40px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin: 4px 0 2px;
+  color: var(--inv-ink);
+  position: relative;
+}
+
+.order-invoice-card .st {
+  color: var(--inv-muted);
+  font-size: 13.5px;
+  position: relative;
+  margin-bottom: 6px;
+}
+
+.order-invoice-ico {
+  position: absolute;
+  right: 24px;
+  top: 24px;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--inv-card);
+  border: 1px solid var(--inv-line);
+  display: grid;
+  place-items: center;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.06);
+  color: var(--inv-ink);
+}
+
+.order-invoice-rows {
+  margin: 22px 0 22px;
+}
+
+.order-invoice-rw {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  padding: 11px 0;
+  border-bottom: 1.5px dashed var(--inv-line);
+  font-size: 13.5px;
+}
+
+.order-invoice-rw span:first-child {
+  color: var(--inv-muted);
+}
+
+.order-invoice-rw b {
+  font-weight: 600;
+  color: var(--inv-ink);
+  text-align: right;
+}
+
+.order-invoice-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.order-invoice-badge--delivered {
+  background: rgba(16, 185, 129, 0.12);
+  color: #047857;
+}
+
+.order-invoice-badge--pending {
+  background: rgba(245, 158, 11, 0.12);
+  color: #b45309;
+}
+
+.order-invoice-acts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.order-invoice-hint {
+  margin-top: 16px;
+  padding: 10px 14px;
+  background: rgba(31, 78, 158, 0.05);
+  border: 1px solid rgba(31, 78, 158, 0.15);
+  border-radius: 12px;
+  font-size: 12px;
+  color: #334155;
+  line-height: 1.5;
+}
+
+/* ==============================================================
+   COLUMNA DERECHA: EL TICKET TÉRMICO VINTAGE
+   ============================================================== */
+.ticket-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.ticket {
+  position: relative;
+  background: var(--inv-paper);
+  border-radius: 14px 14px 0 0;
+  padding: 28px 24px 0;
+  font-family: Georgia, "Times New Roman", serif;
+  filter: drop-shadow(0 10px 22px rgba(0, 0, 0, 0.18));
+  width: 100%;
+  color: var(--inv-ink);
+  box-sizing: border-box;
+}
+
+.ticket:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: var(--inv-tex);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.ticket > * {
+  position: relative;
+}
+
+.ticket-header {
+  text-align: center;
+}
+
+.ticket-logo-mark {
+  letter-spacing: 0.32em;
+  font-size: 15px;
+  font-weight: 700;
+  margin-bottom: 8px;
+  padding-left: 0.32em;
+  color: var(--inv-ink);
+}
+
+.ticket-header h2 {
+  margin: 0;
+  font-size: 21px;
+  line-height: 1.25;
+  font-weight: 700;
+  color: var(--inv-ink);
+}
+
+.ticket-header p {
+  margin: 6px 0 0;
+  font: 12px "Helvetica Neue", Arial, sans-serif;
+  color: var(--inv-muted);
+}
+
+.ticket-oi {
+  margin-top: 16px;
+  font: 12px/1.65 "Helvetica Neue", Arial, sans-serif;
+  color: var(--inv-ink);
+}
+
+.ticket-oi b {
+  font-weight: 700;
+  margin-right: 4px;
+}
+
+.ticket-cut {
+  margin: 14px -24px;
+  border-top: 1.5px dashed var(--inv-line);
+  height: 0;
+  position: relative;
+}
+
+.ticket-cut:before,
+.ticket-cut:after {
+  content: "";
+  position: absolute;
+  top: -12px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--inv-bg);
+}
+
+.ticket-cut:before {
+  left: -12px;
+}
+
+.ticket-cut:after {
+  right: -12px;
+}
+
+/* Ítems del Pedido */
+.ticket-items {
+  display: flex;
+  flex-direction: column;
+}
+
+.ticket-it {
+  padding: 8px 0;
+  border-bottom: 1px solid transparent;
+}
+
+.ticket-l1 {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  font-size: 15px;
+}
+
+.ticket-l1 .nm {
+  font-weight: 600;
+  color: var(--inv-ink);
+  line-height: 1.3;
+}
+
+.ticket-l1 .lt {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.ticket-l2 {
+  font: 11.5px "Helvetica Neue", Arial, sans-serif;
+  color: var(--inv-muted);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+  margin-top: 2px;
+}
+
+.ticket-x {
+  border: 0;
+  background: none;
+  color: var(--inv-muted);
+  cursor: pointer;
+  font-size: 16px;
+  line-height: 1;
+  padding: 0 4px;
+  margin-left: auto;
+  border-radius: 4px;
+}
+
+.ticket-x:hover {
+  color: var(--inv-red);
+  background: rgba(200, 16, 46, 0.1);
+}
+
+/* Edición interactiva */
+[contenteditable] {
+  outline: none;
+  border-radius: 4px;
+  padding: 1px 3px;
+  min-width: 14px;
+  display: inline-block;
+  transition: background 0.15s ease, box-shadow 0.15s ease;
+}
+
+[contenteditable]:hover {
+  background: rgba(31, 78, 158, 0.08);
+}
+
+[contenteditable]:focus {
+  background: rgba(31, 78, 158, 0.15);
+  box-shadow: 0 0 0 1.5px var(--inv-blue);
+}
+
+.ticket-addi {
+  margin: 8px 0 0;
+  font: 12px "Helvetica Neue", Arial, sans-serif;
+  color: var(--inv-blue);
+  background: none;
+  border: 0;
+  cursor: pointer;
+  padding: 4px 0;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.ticket-addi:hover {
+  text-decoration: underline;
+}
+
+/* Grupo de Totales y Crédito */
+.ticket-grp {
+  background: var(--inv-box);
+  border-radius: 12px;
+  padding: 10px 14px;
+  margin: 12px 0;
+}
+
+.ticket-gr {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 3.5px 0;
+  font-size: 13.5px;
+}
+
+.ticket-gr span:first-child {
+  color: var(--inv-muted);
+}
+
+.ticket-tt {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-top: 6px;
+  font-size: 23px;
+  font-weight: 700;
+  color: var(--inv-ink);
+}
+
+.ticket-pd {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin: 10px 0 14px;
+  font: 12px "Helvetica Neue", Arial, sans-serif;
+  font-weight: 700;
+}
+
+.ticket-pd select,
+.ticket-gr select {
+  font: inherit;
+  color: var(--inv-ink);
+  background: var(--inv-card);
+  border: 1px solid var(--inv-line);
+  border-radius: 8px;
+  padding: 4px 8px;
+  cursor: pointer;
+  max-width: 52%;
+}
+
+.ticket-red {
+  color: var(--inv-red);
+  font-weight: 700;
+}
+
+/* Firmas en crédito */
+.ticket-sig {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+  margin: 32px 0 6px;
+  font: 10.5px "Helvetica Neue", Arial, sans-serif;
+  color: var(--inv-muted);
+  text-align: center;
+}
+
+.ticket-sig div {
+  border-top: 1px solid var(--inv-ink);
+  padding-top: 4px;
+}
+
+/* Promoción y Marca */
+.ticket-promo {
+  text-align: center;
+  padding: 4px 0 8px;
+  font-size: 14.5px;
+  line-height: 1.35;
+  color: var(--inv-ink);
+}
+
+.ticket-promo small {
+  display: block;
+  font: 12px "Helvetica Neue", Arial, sans-serif;
+  color: var(--inv-muted);
+  margin-top: 4px;
+}
+
+.ticket-brand {
+  text-align: center;
+  padding: 6px 0 22px;
+}
+
+.ticket-brand b {
+  display: block;
+  letter-spacing: 0.34em;
+  font-size: 15px;
+  padding-left: 0.34em;
+  color: var(--inv-ink);
+}
+
+.ticket-brand i {
+  display: block;
+  font: normal 10px "Helvetica Neue", Arial, sans-serif;
+  letter-spacing: 0.16em;
+  color: var(--inv-muted);
+  margin-top: 3px;
+}
+
+.ticket-brand u {
+  display: block;
+  height: 3px;
+  width: 48px;
+  margin: 10px auto 0;
+  text-decoration: none;
+  background: linear-gradient(90deg, var(--inv-red) 55%, var(--inv-blue) 55%);
+}
+
+.ticket-scal {
+  height: 12px;
+  margin: 0 -24px;
+  background: radial-gradient(circle at 8px 100%, var(--inv-bg) 6px, var(--inv-paper) 6.6px) 0 0/16px 12px repeat-x;
+}
+
+/* Responsive */
+@media (max-width: 860px) {
+  .order-invoice-wrap {
+    grid-template-columns: 1fr;
+    max-width: 440px;
+    margin: 0 auto;
+  }
+  .order-invoice-card {
+    order: 2;
+  }
+  .ticket-wrapper {
+    order: 1;
+    max-width: 440px;
+    margin: 0 auto;
+  }
+}
+
+/* ==============================================================
+   REGLAS PARA IMPRESIÓN / GUARDAR COMO PDF
+   ============================================================== */
+@media print {
+  body * {
+    visibility: hidden !important;
+  }
+  .order-invoice-overlay,
+  .order-invoice-overlay * {
+    visibility: visible !important;
+  }
+  .order-invoice-overlay {
+    position: static !important;
+    background: #ffffff !important;
+    padding: 0 !important;
+    display: block !important;
+  }
+  .order-invoice-modal {
+    box-shadow: none !important;
+    border: none !important;
+    max-height: none !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+  }
+  .order-invoice-bar,
+  .order-invoice-card,
+  .ticket-x,
+  .ticket-addi,
+  .order-invoice-close-btn {
+    display: none !important;
+  }
+  .order-invoice-body {
+    padding: 0 !important;
+    overflow: visible !important;
+  }
+  .order-invoice-wrap {
+    display: block !important;
+    max-width: 420px !important;
+    margin: 0 auto !important;
+  }
+  .ticket {
+    filter: none !important;
+    border-radius: 0 !important;
+    padding-top: 10px !important;
+  }
+  .ticket-scal {
+    background: radial-gradient(circle at 8px 100%, #ffffff 6px, var(--inv-paper) 6.6px) 0 0/16px 12px repeat-x !important;
+  }
+  [contenteditable] {
+    background: none !important;
+    box-shadow: none !important;
+  }
+  select {
+    appearance: none !important;
+    -webkit-appearance: none !important;
+    border: none !important;
+    background: none !important;
+    padding: 0 !important;
+  }
+}

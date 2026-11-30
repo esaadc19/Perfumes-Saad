@@ -12,7 +12,9 @@ import {
   CheckCircle2,
   Calendar,
   Check,
+  ReceiptText,
 } from "lucide-react";
+import OrderInvoiceModal from "../../components/admin/OrderInvoiceModal";
 import {
   getCreditOrders,
   recordCreditPayment,
@@ -59,6 +61,7 @@ export default function CreditPage({ sectionRevision }: { sectionRevision: numbe
   const [selectedDueDate, setSelectedDueDate] = useState<string>("");
   const [savingDueDate, setSavingDueDate] = useState(false);
   const [dueDateError, setDueDateError] = useState<string | null>(null);
+  const [invoiceCreditOrder, setInvoiceCreditOrder] = useState<CreditOrderSummary | null>(null);
 
   const upcomingQuincenas = useMemo(() => getUpcomingQuincenas(), []);
   const q1 = upcomingQuincenas[0];
@@ -588,6 +591,15 @@ export default function CreditPage({ sectionRevision }: { sectionRevision: numbe
                     <Plus size={14} /> Abono
                   </AdminButton>
                 )}
+                <AdminButton
+                  tone="secondary"
+                  compact
+                  type="button"
+                  title="Generar recibo de cobro / factura con imagen"
+                  onClick={() => setInvoiceCreditOrder(order)}
+                >
+                  <ReceiptText size={14} /> Recibo
+                </AdminButton>
                 {order.paid_amount > 0 && (
                   <AdminButton
                     tone="secondary"
@@ -878,6 +890,13 @@ export default function CreditPage({ sectionRevision }: { sectionRevision: numbe
             </div>
           </div>
         </div>
+      )}
+
+      {invoiceCreditOrder && (
+        <OrderInvoiceModal
+          creditOrder={invoiceCreditOrder}
+          onClose={() => setInvoiceCreditOrder(null)}
+        />
       )}
     </section>
   );

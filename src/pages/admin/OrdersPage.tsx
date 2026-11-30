@@ -32,6 +32,7 @@ import Pagination from "../../components/admin/Pagination";
 import AdminButton from "../../components/admin/AdminButton";
 import EmptyState from "../../components/admin/EmptyState";
 import PeriodFilterSwitch from "../../components/admin/PeriodFilterSwitch";
+import OrderInvoiceModal from "../../components/admin/OrderInvoiceModal";
 
 type OrderStatus = "pending_confirmation" | "confirmed" | "shipped" | "delivered" | "cancelled";
 type PaymentStatus = "pending" | "paid" | "refunded" | "credit" | "partial";
@@ -91,6 +92,7 @@ export default function OrdersPage({
   const [quickDateFilter, setQuickDateFilter] = useState<"period" | "today" | "future">("period");
   const [sendingReminder, setSendingReminder] = useState(false);
   const [reminderStatus, setReminderStatus] = useState<string | null>(null);
+  const [invoiceOrder, setInvoiceOrder] = useState<AdminOrder | null>(null);
 
   // Estados locales en caso de usarse sin callbacks de App
   const [localPreset, setLocalPreset] = useState<PeriodPreset>("mes");
@@ -770,6 +772,15 @@ export default function OrdersPage({
                 >
                   <Package size={15} /> Rastrear
                 </AdminButton>
+                <AdminButton
+                  tone="secondary"
+                  compact
+                  type="button"
+                  title="Generar factura / recibo con imagen para el cliente"
+                  onClick={() => setInvoiceOrder(order)}
+                >
+                  <ReceiptText size={15} /> Factura
+                </AdminButton>
                 {order.payment_status !== "paid" ? (
                   <>
                     <AdminButton tone="secondary" compact type="button" onClick={() => onEditOrder(order)}>
@@ -822,6 +833,13 @@ export default function OrdersPage({
         onPageChange={setPage}
       />
       </div>
+
+      {invoiceOrder && (
+        <OrderInvoiceModal
+          order={invoiceOrder}
+          onClose={() => setInvoiceOrder(null)}
+        />
+      )}
     </section>
   );
 }

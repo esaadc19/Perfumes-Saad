@@ -12,6 +12,7 @@
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.57.4",
+    "html-to-image": "^1.11.13",
     "lucide-react": "^0.468.0",
     "motion": "^13.4.4",
     "react": "^19.1.1",
