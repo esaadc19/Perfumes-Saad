@@ -2150,7 +2150,9 @@ function App() {
           </div>
         </div>
       )}
-      {view === "store" && <AiChatWidget isAdmin={false} />}
+      {view === "store" && (
+        <AiChatWidget isAdmin={false} whatsappNumber={storeSettings.whatsapp_number} />
+      )}
     </div>
   );
 }

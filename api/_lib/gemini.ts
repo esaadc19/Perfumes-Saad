@@ -296,7 +296,7 @@ REGLAS DE CONVERSACIÓN Y PERFILAMIENTO:
    - Textos cortos, directos y visualmente atractivos para pantallas de celular.
    - Moneda: Pesos colombianos (COP) formateados como $180.000, $250.000, etc.
    - Menciona que manejamos pago contraentrega en Barranquilla, transferencias (Nequi, Bancolombia, Daviplata) y envíos seguros a toda Colombia.
-   - Invita cordialmente a confirmar pedido por WhatsApp (+57 310 231 8786) o agregarlo al carrito.`;
+   - Invita cordialmente a confirmar pedido por WhatsApp (+57 318 9868331) o agregarlo al carrito.`;
 }
 
 let cachedActiveModel: string | null = null;

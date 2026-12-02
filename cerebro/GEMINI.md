@@ -7,7 +7,7 @@ Este archivo es el centro del cerebro operativo de **Perfumes SAAD**. Se lee cad
 ## Quiénes somos
 
 - **Negocio:** Tienda de perfumería original (perfumería árabe, diseñador y nicho) y perfumería fraccionada (decants de 10 ml), con base en Barranquilla, Colombia.
-- **Canales de venta:** Catálogo web digital (`catalogo-saad.vercel.app` / `perfumes-saad.vercel.app`) y WhatsApp de ventas (`+57 310 231 8786`).
+- **Canales de venta:** Catálogo web digital (`catalogo-saad.vercel.app` / `perfumes-saad.vercel.app`) y WhatsApp de ventas (`+57 318 9868331`).
 - **Modelo de cobro:** No hay pasarela de pago online automática. El cliente arma su pedido en la web o por chat, se genera el recibo y la confirmación se hace de forma manual por WhatsApp.
 - **Medios de pago:** Nequi, Daviplata, Bancolombia (transferencia), efectivo contraentrega y datáfono/link cuando aplica.
 - **Ventas a crédito:** Existe la modalidad de **Cartera (fiado)** con abonos parciales, límites de crédito por cliente y términos quincenales o mensuales.

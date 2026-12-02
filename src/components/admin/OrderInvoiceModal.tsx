@@ -50,7 +50,7 @@ export default function OrderInvoiceModal({
   order: initialOrder,
   creditOrder,
   onClose,
-  whatsappNumber = "+57 310 231 8786",
+  whatsappNumber = "+57 318 9868331",
   storeName = "Perfumes SAAD",
 }: OrderInvoiceModalProps) {
   const ticketRef = useRef<HTMLDivElement | null>(null);

@@ -12,6 +12,7 @@ interface Message {
 interface AiChatWidgetProps {
   isAdmin?: boolean;
   authToken?: string | null;
+  whatsappNumber?: string;
 }
 
 /** Formatea texto con soporte para negritas (**texto**) y precios ($190.000) */
@@ -49,7 +50,13 @@ function parseInlineStyles(text: string): React.ReactNode {
 }
 
 /** Componente que limpia markdown crudo (###, *, etc.) y lo presenta con diseño premium */
-function FormattedChatContent({ content }: { content: string }) {
+function FormattedChatContent({
+  content,
+  whatsappNumber = "573189868331",
+}: {
+  content: string;
+  whatsappNumber?: string;
+}) {
   const lines = content.split("\n");
   const elements: React.ReactNode[] = [];
 
@@ -109,17 +116,19 @@ function FormattedChatContent({ content }: { content: string }) {
   flushBullets("flush-final");
 
   // Detección de invitación a WhatsApp para agregar botón directo
+  const cleanWhatsapp = whatsappNumber.replace(/\D/g, "") || "573189868331";
   const mentionsWhatsapp =
     content.includes("WhatsApp") ||
-    content.includes("310 231 8786") ||
-    content.includes("3102318786");
+    content.includes("318 9868331") ||
+    content.includes("318 986 8331") ||
+    content.includes("3189868331");
 
   return (
     <div className="ai-formatted-content">
       {elements}
       {mentionsWhatsapp && (
         <a
-          href="https://wa.me/573102318786?text=Hola%20Perfumes%20SAAD,%20estoy%20recibiendo%20asesor%C3%ADa%20en%20la%20tienda%20y%20quiero%20confirmar%20un%20pedido."
+          href={`https://wa.me/${cleanWhatsapp}?text=Hola%20Perfumes%20SAAD,%20estoy%20recibiendo%20asesor%C3%ADa%20en%20la%20tienda%20y%20quiero%20confirmar%20un%20pedido.`}
           target="_blank"
           rel="noopener noreferrer"
           className="ai-whatsapp-pill"
@@ -132,7 +141,11 @@ function FormattedChatContent({ content }: { content: string }) {
   );
 }
 
-export default function AiChatWidget({ isAdmin = false, authToken = null }: AiChatWidgetProps) {
+export default function AiChatWidget({
+  isAdmin = false,
+  authToken = null,
+  whatsappNumber = "573189868331",
+}: AiChatWidgetProps) {
   const [isOpen, setIsOpen] = useState(false);
 
   const initialWelcome = isAdmin
@@ -343,7 +356,7 @@ export default function AiChatWidget({ isAdmin = false, authToken = null }: AiCh
               <div key={m.id} className={`ai-message-row ${m.role}`}>
                 <div className="ai-message-bubble">
                   {m.role === "assistant" ? (
-                    <FormattedChatContent content={m.content} />
+                    <FormattedChatContent content={m.content} whatsappNumber={whatsappNumber} />
                   ) : (
                     <p className="ai-user-content">{m.content}</p>
                   )}

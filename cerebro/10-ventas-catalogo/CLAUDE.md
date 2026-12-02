@@ -9,7 +9,7 @@ Este es el manual operativo de **Ventas y Catálogo** de Perfumes SAAD. Aquí vi
 ## Qué vive aquí
 
 - **Catálogo web oficial:** `https://catalogo-saad.vercel.app` (y `https://perfumes-saad.vercel.app`).
-- **Canal de atención principal:** WhatsApp oficial de ventas (`+57 310 231 8786`).
+- **Canal de atención principal:** WhatsApp oficial de ventas (`+57 318 9868331`).
 - **Origen de clientes actual:** Red de conocidos, amigos, familiares, compañeros de trabajo y referidos voz a voz. (Pauta en redes sociales: `PENDIENTE` de activar).
 - **Formatos de producto ofrecidos:**
   1. **Botellas completas selladas:** Perfumes originales (árabes, diseñador y nicho de 30ml, 50ml, 100ml, 175ml, etc.).
